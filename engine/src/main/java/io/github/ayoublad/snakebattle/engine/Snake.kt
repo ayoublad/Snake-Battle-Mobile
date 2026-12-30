@@ -5,7 +5,7 @@ class Snake(initialPosition: Cell) {
 
     val body: List<Cell> get() = cells.toList()
     val head: Cell get() = cells.last()
-    val neck: Cell? get() = cells.getOrNull(body.size - 2)
+    val neck: Cell? get() = cells.getOrNull(cells.size - 2)
     val tail: Cell get() = cells.first()
 
     fun isCellOccupied(cell: Cell): Boolean = cell in cells

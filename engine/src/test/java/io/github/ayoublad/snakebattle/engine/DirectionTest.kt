@@ -2,6 +2,7 @@ package io.github.ayoublad.snakebattle.engine
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import kotlin.math.abs
 
 class DirectionTest {
     private val startCell = Cell(3, 5)
@@ -29,5 +30,17 @@ class DirectionTest {
 
         assertEquals(startCell, nextCell(up, Direction.DOWN))
         assertEquals(startCell, nextCell(left, Direction.RIGHT))
+    }
+
+    @Test
+    fun testExactlyFourDirections() {
+        assertEquals(setOf(Direction.UP, Direction.DOWN, Direction.LEFT, Direction.RIGHT), Direction.entries.toSet())
+    }
+
+    @Test
+    fun testEachDirectionMovesExactlyOneCellWithoutDiagonal() {
+        for (direction in Direction.entries) {
+            assertEquals("Direction ${direction.name} is not a single-cell move",1, abs(direction.dx) + abs(direction.dy))
+        }
     }
 }

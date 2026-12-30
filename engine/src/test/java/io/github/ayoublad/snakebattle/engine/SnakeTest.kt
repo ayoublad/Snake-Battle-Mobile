@@ -41,7 +41,7 @@ class SnakeTest {
     }
 
     @Test
-    fun testGrowthMoveAbcToBcd() {
+    fun testGrowthMoveAbcToABcd() {
         val snake = buildAbc()
         snake.moveForward(Cell(3, 0), growth = true)
         assertEquals(listOf(Cell(0, 0), Cell(1, 0), Cell(2, 0), Cell(3, 0)), snake.body)
@@ -49,7 +49,7 @@ class SnakeTest {
     }
 
     @Test
-    fun test_coiled_snake_enters_its_tail(){
+    fun testCoiledSnakeEntersItsTail(){
         val snake = Snake(Cell(0, 0))
         snake.moveForward(Cell(1, 0), growth = true)
         snake.moveForward(Cell(1, 1), growth = true)
