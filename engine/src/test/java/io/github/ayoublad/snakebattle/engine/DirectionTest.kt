@@ -8,7 +8,6 @@ class DirectionTest {
 
     @Test
     fun nextCellMovesInTheRightDirection() {
-        // 4 assertEquals : UP, DOWN, LEFT, RIGHT
         assertEquals(Cell(3, 4), nextCell(startCell, Direction.UP))
         assertEquals(Cell(3, 6), nextCell(startCell, Direction.DOWN))
         assertEquals(Cell(2, 5), nextCell(startCell, Direction.LEFT))
@@ -17,7 +16,6 @@ class DirectionTest {
 
     @Test
     fun nextCellIgnoresArenaBoundaries() {
-        // 2 assertEquals depuis Cell(0, 0) : UP et LEFT
         val origin = Cell(0, 0)
         assertEquals(Cell(0, - 1), nextCell(origin, Direction.UP))
         assertEquals(Cell(-1, 0), nextCell(origin, Direction.LEFT))
@@ -26,7 +24,6 @@ class DirectionTest {
 
     @Test
     fun oppositeMovesReturnToStart() {
-        // UP puis DOWN, LEFT puis RIGHT
         val up = nextCell(startCell, Direction.UP)
         val left = nextCell(startCell, Direction.LEFT)
 

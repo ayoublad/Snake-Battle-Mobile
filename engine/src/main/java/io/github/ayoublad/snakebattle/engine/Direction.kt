@@ -7,7 +7,6 @@ enum class Direction(val dx: Int, val dy: Int) {
     RIGHT(1, 0),
 }
 
-fun nextCell(cell: Cell, direction: Direction):Cell {
-    val (x, y) = cell
-    return Cell(x + direction.dx, y + direction.dy)
+fun nextCell(cell: Cell, direction: Direction): Cell {
+    return Cell(cell.x + direction.dx, cell.y + direction.dy)
 }
