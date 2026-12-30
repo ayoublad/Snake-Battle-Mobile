@@ -18,7 +18,7 @@ class DirectionTest {
     @Test
     fun nextCellIgnoresArenaBoundaries() {
         val origin = Cell(0, 0)
-        assertEquals(Cell(0, - 1), nextCell(origin, Direction.UP))
+        assertEquals(Cell(0, -1), nextCell(origin, Direction.UP))
         assertEquals(Cell(-1, 0), nextCell(origin, Direction.LEFT))
 
     }
