@@ -1,5 +1,4 @@
 package io.github.ayoublad.snakebattle.engine
-import kotlin.math.round
 import org.junit.Test
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -17,7 +16,7 @@ class GenerateArenaTest {
         WallCountTestCase(10, 15, 0.18, 27)
     )
 
-    fun checkArena(arena: Arena, width: Int, height: Int, expectedWalls: Int) {
+    private fun checkArena(arena: Arena, width: Int, height: Int, expectedWalls: Int) {
         assertEquals(width, arena.width)
         assertEquals(height, arena.height)
         assertEquals(expectedWalls, arena.walls.size)
@@ -89,6 +88,6 @@ class GenerateArenaTest {
 
     @Test
     fun testZeroMaxAttempts() {
-        assertThrows(RuntimeException::class.java) {generateArena(10, 10, 0.2, 0)}
+        assertThrows(IllegalStateException::class.java) {generateArena(10, 10, 0.2, 0)}
     }
 }

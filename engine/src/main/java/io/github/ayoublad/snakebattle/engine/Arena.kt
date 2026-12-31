@@ -68,5 +68,5 @@ fun generateArena(width: Int, height: Int, density: Double, maxAttempts: Int = 1
             return arena
         }
     }
-    throw RuntimeException("Failed to generate a valid arena after $maxAttempts attempts.")
+    error("Failed to generate a valid arena after $maxAttempts attempts.")
 }
