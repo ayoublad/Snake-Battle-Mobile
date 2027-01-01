@@ -2,6 +2,7 @@ package io.github.ayoublad.snakebattle.engine
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class GameTest {
@@ -14,6 +15,16 @@ class GameTest {
         }
         return snake
     }
+
+    private data class PlayTestCase(val firstPlayer: PlayerId, val turn: Int, val expectedLength: Int)
+    private val playCases = listOf(
+        PlayTestCase(PlayerId.ONE, 4, 3),
+        PlayTestCase(PlayerId.ONE, 5, 4),
+        PlayTestCase(PlayerId.ONE, 6, 3),
+        PlayTestCase(PlayerId.TWO, 4, 3),
+        PlayTestCase(PlayerId.TWO, 5, 4),
+        PlayTestCase(PlayerId.TWO, 6, 3)
+    )
 
     @Test
     fun testCollisionWithOwnNeck() {
@@ -125,6 +136,78 @@ class GameTest {
             game.validateMove(PlayerId.ONE, direction)
             assertEquals(snakeBefore, snake.body)
             assertEquals(otherSnakeBefore, otherSnake.body)
+        }
+    }
+
+    @Test
+    fun testValidMovement() {
+        val snake = buildSnake(Cell(0, 1), Cell(0, 2), Cell(0, 3))
+        val otherSnake = buildSnake(Cell(4, 1), Cell(4, 2), Cell(4, 3))
+        val game = Game(buildGameArena(), snake, otherSnake, PlayerId.ONE)
+        assertEquals(PlayerId.ONE, game.currentPlayer)
+        val result = game.play(Direction.DOWN)
+        assertEquals(MoveResult.VALID, result)
+        assertEquals(PlayerId.TWO, game.currentPlayer)
+        assertTrue(!game.isOver)
+    }
+
+    @Test
+    fun testPlaySwitchesPlayersAndUpdatesTurn() {
+        for (case in playCases) {
+            val snake = buildSnake(Cell(0, 1), Cell(0, 2), Cell(0, 3))
+            val otherSnake = buildSnake(Cell(4, 1), Cell(4, 2), Cell(4, 3))
+            val game = Game(buildGameArena(), snake, otherSnake, case.firstPlayer, case.turn)
+
+            assertEquals("$case", MoveResult.VALID, game.play(Direction.RIGHT))
+            assertEquals("$case", case.firstPlayer.opponent, game.currentPlayer)
+            assertEquals("$case", case.turn, game.turn)
+
+            assertEquals("$case", MoveResult.VALID, game.play(Direction.RIGHT))
+            assertEquals("$case", case.firstPlayer, game.currentPlayer)
+            assertEquals("$case", case.turn + 1, game.turn)
+
+            assertEquals("$case", Cell(1, 3), snake.head)
+            assertEquals("$case", Cell(5, 3), otherSnake.head)
+            assertEquals("$case", case.expectedLength, snake.body.size)
+            assertEquals("$case", case.expectedLength, otherSnake.body.size)
+        }
+    }
+
+    @Test
+    fun testRefusedMovement() {
+        val snake = buildSnake(Cell(0, 1), Cell(0, 2), Cell(0, 3))
+        val otherSnake = buildSnake(Cell(4, 1), Cell(4, 2), Cell(4, 3))
+        val snakeBefore = snake.body
+        val otherSnakeBefore = otherSnake.body
+        val game = Game(buildGameArena(), snake, otherSnake, PlayerId.ONE, turn = 3)
+
+        assertEquals(MoveResult.REFUSED, game.play(Direction.UP))
+
+        assertEquals(3, game.turn)
+        assertEquals(PlayerId.ONE, game.currentPlayer)
+        assertTrue(!game.isOver)
+        assertEquals(snakeBefore, snake.body)
+        assertEquals(otherSnakeBefore, otherSnake.body)
+    }
+
+    @Test
+    fun testFatalMovement() {
+        for (firstPlayer in PlayerId.entries) {
+            val snake = buildSnake(Cell(0, 1), Cell(0, 2), Cell(0, 3))
+            val otherSnake = buildSnake(Cell(3, 2), Cell(3, 3), Cell(3, 4))
+            val snakeBefore = snake.body
+            val otherSnakeBefore = otherSnake.body
+            val game = Game(buildGameArena(), snake, otherSnake, firstPlayer)
+
+            assertEquals("$firstPlayer", MoveResult.FATAL, game.play(Direction.LEFT))
+
+            assertTrue("$firstPlayer", game.isOver)
+            assertEquals("$firstPlayer", firstPlayer, game.currentPlayer)
+            assertEquals("$firstPlayer", firstPlayer.opponent, game.winner)
+            assertEquals("$firstPlayer", snakeBefore, snake.body)
+            assertEquals("$firstPlayer", otherSnakeBefore, otherSnake.body)
+
+            assertThrows(IllegalStateException::class.java) { game.play(Direction.RIGHT) }
         }
     }
 }

@@ -33,7 +33,7 @@ class Game(
         }
 
         if (currentSnake.isCellOccupied(nextPosition)) {
-            if (nextPosition != currentSnake.tail || (isGrowthTurn)) {
+            if (nextPosition != currentSnake.tail || isGrowthTurn) {
                 return MoveResult.FATAL
             }
         }
@@ -42,5 +42,32 @@ class Game(
             return MoveResult.FATAL
         }
         return MoveResult.VALID
+    }
+
+    private fun applyMove(direction: Direction) {
+        val currentSnake = snakeOf(currentPlayer)
+        val nextPosition = nextCell(currentSnake.head, direction)
+        currentSnake.moveForward(nextPosition, isGrowthTurn)
+        currentPlayer = currentPlayer.opponent
+        if (currentPlayer == firstPlayer) {
+            turn++
+        }
+    }
+
+    fun play(direction: Direction): MoveResult {
+        check(!isOver) {
+            "La partie est déjà terminée."
+        }
+
+        val result = validateMove(currentPlayer, direction)
+        if (result == MoveResult.VALID) {
+            applyMove(direction)
+        }
+
+        if (result == MoveResult.FATAL) {
+            winner = currentPlayer.opponent
+        }
+
+        return result
     }
 }
