@@ -8,14 +8,6 @@ import org.junit.Test
 class GameTest {
     private fun buildGameArena() = Arena(7, 7, listOf(Cell(2, 4)))
 
-    private fun buildSnake(vararg cells: Cell): Snake {
-        val snake = Snake(cells[0])
-        for (cell in cells.drop(1)) {
-            snake.moveForward(cell, growth = true)
-        }
-        return snake
-    }
-
     private data class PlayTestCase(val firstPlayer: PlayerId, val turn: Int, val expectedLength: Int)
     private val playCases = listOf(
         PlayTestCase(PlayerId.ONE, 4, 3),
